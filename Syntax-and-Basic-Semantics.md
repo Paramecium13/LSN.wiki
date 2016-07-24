@@ -4,12 +4,32 @@ The syntactic elements of LSN can be divided into two categories. The first cate
 LSN contains three main categories of executable syntax elements. *Expressions* are evaluated and return a value. They often contain other expressions. Expressions cannot be placed alone in a script or function body. *Statements* tell the interpreter to do something, such as assign a value to a variable or display a message. Most of them contain at least one expression. *Control structures* contain statements, other control structures (statements and control structures are collectively referred to as *components*) and often a set number of expressions. Control structures consist of two parts, the head, which contains the keyword(s) that identify it and often one or more expressions, and the body, which contains the components that are executed, depending on the results of the expression(s) in the head.
 
 ##Expressions
+LSN is a strongly typed language, all expressions have a type that is know at reification time.
+###Constant Expressions
+Constant expressions consist of a constant value. Some types, such as strings and numbers, can be written directly in the source code, others, such as struct and record values, are only produced by reifier optimizations (namely [Constant Folding](https://en.wikipedia.org/wiki/Constant_folding)). See the page on built in types (not yet added) for their syntax.
 
+###Variable Expressions
+Variable expressions refer to the value of a specific variable. They are written simply as the name of the variable they refer to.
+
+###Arithmetic Expressions
+LSN has all the arithmetic expressions that C# does, as well as the exponentiation expression, which uses the '^' symbol.
+The operator precedence and associativity follows standard practice (the associativity needs to be tested).
+Arithmetic expressions are of the form
+    [expression1] [operator] [expression2]
+where the expressions have a return type of int or double (they do not have to match). Arithmetic expressions between two ints return an int and arithmetic expressions that have at least one double return a double.
+
+###String Expressions
+LSN supports string concatenation using the '+' operator with two expressions with a return type of string. LSN also has string multiplication using the '*'.operator with an expression that returns a string on the left and one that returns an int on the right. String multiplication returns the string on the left concatenated with itself the value of the int times. Bad things may happen if the int is negative.
 
 ##Statements
 
+###Assignment Statement
+Assignment statements assign the result of an expression to a new variable and optionally declare if the variable is mutable (if it can be assigned a different value later on). 
+**Syntax**
+   let (mut) [variable name] = [expression];
 
 ##Control Structures
 
 
 # Declarative Syntax Elements
+

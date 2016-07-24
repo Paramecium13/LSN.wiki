@@ -29,7 +29,42 @@ LSN supports string concatenation using the '+' operator with two expressions wi
 Assignment statements assign the result of an expression to a new variable and optionally declare if the variable is mutable (if it can be assigned a different value later on). 
 **Syntax**
 
-   let (mut) [variable name] = [expression];
+    let (mut) [variable name] = [expression];
+
+If the key word 'mut' is present, it indicates that the variable is mutable. The type of the variable is inferred from the expression.
+
+###Reassignment Statement
+Reassignment statements assign the result of an expression to an existing variable. The variable of a reassignment statement must already exist and be mutable. Additionally, the type of the expression must match the type of the variable.
+
+**Syntax**
+
+    [variable name] = [expression]
+
+LSN currently does not support the syntactic short cuts '+=', '-=', etc.
+
+###Goto Statement
+The goto statement changes the location of the player, or an other character on the current map or a different map.
+
+**Syntax**
+
+    (actor) goto [destination]
+
+There are currently five different possibilities for the destination parameters.
+
+    [map]
+    [map] ` [label]
+    [map] ` [x] ` [y]
+    [label]
+    [x] ` [y]
+
+[map] is an expression that returns the name of the map to go to.
+
+[label] is an expression that returns the name of the label to go to (on the current map or a different map). I plan to add the ability to place labels at points on maps.
+
+[x] is an expression that returns the x coordinate.
+
+[y] is an expression that returns the y coordinate.
+
 
 ##Control Structures
 

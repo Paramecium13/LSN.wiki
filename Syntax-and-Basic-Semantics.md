@@ -15,7 +15,9 @@ Variable expressions refer to the value of a specific variable. They are written
 LSN has all the arithmetic expressions that C# does, as well as the exponentiation expression, which uses the '^' symbol.
 The operator precedence and associativity follows standard practice (the associativity needs to be tested).
 Arithmetic expressions are of the form
+
     [expression1] [operator] [expression2]
+
 where the expressions have a return type of int or double (they do not have to match). Arithmetic expressions between two ints return an int and arithmetic expressions that have at least one double return a double.
 
 ###String Expressions
@@ -26,6 +28,7 @@ LSN supports string concatenation using the '+' operator with two expressions wi
 ###Assignment Statement
 Assignment statements assign the result of an expression to a new variable and optionally declare if the variable is mutable (if it can be assigned a different value later on). 
 **Syntax**
+
    let (mut) [variable name] = [expression];
 
 ##Control Structures

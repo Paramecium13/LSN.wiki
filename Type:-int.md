@@ -11,4 +11,4 @@ The *int* type represents a 32-bit signed integer. It supports all the arithmeti
 
 ##Methods
 
-* **Abs**: Calculates the absolute value.
+* **Abs**: Returns the absolute value.

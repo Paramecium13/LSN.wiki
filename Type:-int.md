@@ -1,6 +1,6 @@
 The *int* type represents a 32-bit signed integer. It supports all the arithmetic operations, but does not currently support bitwise operations.
 
-#Operations
+##Operations
 
 * **Addition**: Adds two integers. Uses the '+' symbol.
 * **Subtraction**: Subtracts one integer from another. Uses the '-' symbol.
@@ -9,4 +9,6 @@ The *int* type represents a 32-bit signed integer. It supports all the arithmeti
 * **Modulo**: Calculates the remainder of dividing one integer by another. Uses the '%' symbol.
 * **Exponentiation**: Raises one integer to the power of another integer. Uses the '^' symbol.
 
-#Methods
+##Methods
+
+* **Abs**: Calculates the absolute value.

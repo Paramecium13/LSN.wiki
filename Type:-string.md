@@ -7,3 +7,6 @@ The *string* type represents text encoded in unicode.
 
 ##Methods
 
+* **Length**: Returns the length of the string.
+* **ToLower**: Returns a new string that is this string in all lowercase.
+

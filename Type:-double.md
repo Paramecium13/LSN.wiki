@@ -12,3 +12,8 @@ All of these operations produce a double as their result.
 
 The *double* type also supports all the above operations that operate on a double and an int and result in a double. It also supports the standard comparison operations, which result in a boolean. The comparison operations can also be used with a double and an int.
 ##Methods
+
+* **Abs**: Returns the absolute value.
+* **Ceil**: Returns the value rounded up to the nearest integer.
+* **Floor**: Returns the value rounded down to the nearest integer.
+

@@ -70,4 +70,13 @@ There are currently five different possibilities for the destination parameters.
 
 
 # Declarative Syntax Elements
+LSN currently supports three types of declarations, structs, records, and functions. Other declarations, such as enums and quests are planned.
+
+##Structs
+
+
+##Records
+
+
+##Functions
 

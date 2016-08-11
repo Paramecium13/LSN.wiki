@@ -1,0 +1,1 @@
+The generic type *List<T>* stores a variable number of values of type T.

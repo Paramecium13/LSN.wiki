@@ -40,7 +40,7 @@ Reassignment statements assign the result of an expression to an existing variab
 
     [variable name] = [expression]
 
-LSN currently does not support the syntactic short cuts '+=', '-=', etc.
+LSN currently does not support the syntactic shortcuts '+=', '-=', etc.
 
 ### Goto Statement
 The goto statement changes the location of the player, or an other character on the current map or a different map.

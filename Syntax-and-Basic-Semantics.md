@@ -1,19 +1,17 @@
 The syntactic elements of LSN can be divided into two categories. The first category, executable syntax elements, can be, after being reified and loaded, executed by the interpreter. The second category, declarative syntax elements, define types and functions that can be used in other parts of the code.
 
-#Executable Syntax Elements
-
+# Executable Syntax Elements
 LSN contains three main categories of executable syntax elements. *Expressions* are evaluated and return a value. They often contain other expressions. Expressions cannot be placed alone in a script or function body. *Statements* tell the interpreter to do something, such as assign a value to a variable or display a message. Most of them contain at least one expression. *Control structures* contain statements, other control structures (statements and control structures are collectively referred to as *components*) and often a set number of expressions. Control structures consist of two parts, the head, which contains the keyword(s) that identify it and often one or more expressions, and the body, which contains the components that are executed, depending on the results of the expression(s) in the head.
 
-##Expressions
+## Expressions
 LSN is a strongly typed language, all expressions have a type that is know at reification time.
-###Constant Expressions
+### Constant Expressions
 Constant expressions consist of a constant value. Some types, such as strings and numbers, can be written directly in the source code, others, such as struct and record values, are only produced by reifier optimizations (namely [Constant Folding](https://en.wikipedia.org/wiki/Constant_folding)). See the page on built in types (not yet added) for their syntax.
 
-###Variable Expressions
-
+### Variable Expressions
 Variable expressions refer to the value of a specific variable. They are written simply as the name of the variable they refer to.
 
-###Arithmetic Expressions
+### Arithmetic Expressions
 
 LSN has all the arithmetic expressions that C# does, as well as the exponentiation expression, which uses the '^' symbol.
 The operator precedence and associativity follows standard practice (the associativity needs to be tested).

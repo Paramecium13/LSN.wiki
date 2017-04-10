@@ -28,3 +28,21 @@ Structs are a collection of values that are stored together. The contents of an 
 
 ## Records
 Records are similar to structs in that they also store values but differ in that they are mutable and are passed by value.
+
+## Host Interfaces
+
+### Method Definitions
+
+### Event Definitions
+
+## Script Objects
+
+### Properties
+
+### Fields
+
+### Methods
+
+### Event Listeners
+
+### States

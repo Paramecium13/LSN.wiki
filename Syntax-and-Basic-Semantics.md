@@ -12,7 +12,6 @@ Constant expressions consist of a constant value. Some types, such as strings an
 Variable expressions refer to the value of a specific variable. They are written simply as the name of the variable they refer to.
 
 ### Arithmetic Expressions
-
 LSN has all the arithmetic expressions that C# does, as well as the exponentiation expression, which uses the '^' symbol.
 The operator precedence and associativity follows standard practice (the associativity needs to be tested).
 Arithmetic expressions are of the form
@@ -21,14 +20,12 @@ Arithmetic expressions are of the form
 
 where the expressions have a return type of int or double (they do not have to match). Arithmetic expressions between two ints return an int and arithmetic expressions that have at least one double return a double.
 
-###String Expressions
-
+### String Expressions
 LSN supports string concatenation using the '+' operator with two expressions with a return type of string. LSN also has string multiplication using the '*'.operator with an expression that returns a string on the left and one that returns an int on the right. String multiplication returns the string on the left concatenated with itself the value of the int times. Bad things may happen if the int is negative.
 
-##Statements
+## Statements
 
-###Assignment Statement
-
+### Assignment Statement
 Assignment statements assign the result of an expression to a new variable and optionally declare if the variable is mutable (if it can be assigned a different value later on). 
 **Syntax**
 
@@ -36,7 +33,7 @@ Assignment statements assign the result of an expression to a new variable and o
 
 If the key word 'mut' is present, it indicates that the variable is mutable. The type of the variable is inferred from the expression.
 
-###Reassignment Statement
+### Reassignment Statement
 Reassignment statements assign the result of an expression to an existing variable. The variable of a reassignment statement must already exist and be mutable. Additionally, the type of the expression must match the type of the variable.
 
 **Syntax**
@@ -45,8 +42,7 @@ Reassignment statements assign the result of an expression to an existing variab
 
 LSN currently does not support the syntactic short cuts '+=', '-=', etc.
 
-###Goto Statement
-
+### Goto Statement
 The goto statement changes the location of the player, or an other character on the current map or a different map.
 
 **Syntax**
@@ -70,17 +66,16 @@ There are currently five different possibilities for the destination parameters.
 [y] is an expression that returns the y coordinate.
 
 
-##Control Structures
-
+## Control Structures
 
 # Declarative Syntax Elements
 LSN currently supports three types of declarations, structs, records, and functions. Other declarations, such as enums and quests are planned.
 
-##Structs
+## Structs
 
 
-##Records
+## Records
 
 
-##Functions
+## Functions
 

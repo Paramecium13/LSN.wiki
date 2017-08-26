@@ -1,6 +1,6 @@
 The *double* type represents a 64-bit floating point number. It supports all the arithmetic operations, but does not currently support bitwise operations.
 
-##Operations
+## Operations
 All of these operations produce a double as their result.
 
 * **Addition**: Adds two doubles. Uses the '+' symbol.
@@ -11,7 +11,7 @@ All of these operations produce a double as their result.
 * **Exponentiation**: Raises one double to the power of another double. Uses the '^' symbol.
 
 The *double* type also supports all the above operations that operate on a double and an int and result in a double. It also supports the standard comparison operations, which result in a boolean. The comparison operations can also be used with a double and an int.
-##Methods
+## Methods
 
 * **Abs**: Returns the absolute value.
 * **Ceil**: Returns the value rounded up to the nearest integer.

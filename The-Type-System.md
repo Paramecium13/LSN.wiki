@@ -23,11 +23,11 @@ Lists contain a variable number of objects of a specified type. Their contents c
 
 # User Defined Types
 
-## Structs
-Structs are a collection of values that are stored together. The contents of an instance of a struct type cannot be modified. Because they are immutable, they are passed by reference.
-
 ## Records
-Records are similar to structs in that they also store values but differ in that they are mutable and are passed by value.
+Records are a collection of values that are stored together. The contents of an instance of a record type cannot be modified. Because they are immutable, they are passed by reference.
+
+## Structs
+Structs are similar to records in that they also store values but differ in that they are mutable and are passed by value.
 
 ## Host Interfaces
 

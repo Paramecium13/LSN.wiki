@@ -112,12 +112,16 @@ definition declarations and event definition declarations. Script object declara
         [Function Body]
     }
 
+The body of the function consists of the control structures and/or statements that are executed when it is called.
+
 ## Host Interfaces
 **Syntax**
 
     HostInterface [name] {
-        [method and event definitions]
+        [body]
     }
+
+The body of a host interface consists of its method definitions and/or event definitions. For information on the meaning and use of host interfaces, see the associated page(s) on this wiki.
 
 ### Method Definitions
 **Syntax**
@@ -135,6 +139,8 @@ definition declarations and event definition declarations. Script object declara
     ScriptObject [name] < [HostInterface] {
         [body]
     }
+
+For information on the meaning and use of script objects, see the associated page(s) on this wiki.
 
 ### Properties
 **Syntax**

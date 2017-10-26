@@ -130,27 +130,31 @@ If the return statement is in a function or event that returns a value, then it 
 
 ### Break Statement
 The break statement exits the innermost loop. It must not be used outside of a loop.
+
 **Syntax**
 
     break;
 
 ### Next Statement
 The next statement causes the innermost loop to go directly to its next iteration (, not pass go, and not collect $200). It must not be used outside of a loop.
+
 **Syntax**
 
     next;
 
 ### Set State Statement
 The Set State Statement can only be used in a method or event listener inside a script object or one of its states. It changes the current state of its containing script object. For more information on script objects and states, see the 'Script Objects' page on this wiki.
+
 **Syntax**
 
-   SetState ⌈state⌋;
+    SetState ⌈state⌋;
 
 where 'state' is the name of the state to which the script object is set.
 
 ## Control Structures
 
 ### If-Else Structure
+
 **Syntax**
 
     if(⌈condition⌋) {
@@ -166,6 +170,7 @@ where 'state' is the name of the state to which the script object is set.
 It can have any number of 'else if' blocks but can only have one 'else' block, which must be after all the 'else if' blocks.
 
 ### For Loop
+
 **Syntax**
 
     for(⌈assignment⌋ ` ⌈condition⌋ ` ⌈reassignment⌋) {
@@ -174,6 +179,7 @@ It can have any number of 'else if' blocks but can only have one 'else' block, w
 
 
 ### While Loop
+
 **Syntax**
 
     while(⌈condition⌋){
@@ -181,6 +187,7 @@ It can have any number of 'else if' blocks but can only have one 'else' block, w
     }
 
 ### Choice Structure
+
 **Syntax**
 
     choice {

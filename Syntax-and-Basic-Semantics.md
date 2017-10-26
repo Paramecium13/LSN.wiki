@@ -6,7 +6,7 @@ LSN contains three main categories of executable syntax elements. *Expressions* 
 ## Expressions
 LSN is a strongly typed language, all expressions have a type that is know at reification time.
 ### Constant Expressions
-Constant expressions consist of a constant value. Some types, such as strings and numbers, can be written directly in the source code, others, such as struct and record values, are only produced by reifier optimizations (namely ⌈Constant Folding⌋(https://en.wikipedia.org/wiki/Constant_folding)). See the page on built in types (not yet added) for their syntax.
+Constant expressions consist of a constant value. Some types, such as strings and numbers, can be written directly in the source code, others, such as struct and record values, are only produced by reifier optimizations (namely [Constant Folding](https://en.wikipedia.org/wiki/Constant_folding)). See the page on built in types (not yet added) for their syntax.
 
 ### Variable Expressions
 Variable expressions refer to the value of a specific variable. They are written simply as the name of the variable they refer to.
@@ -47,7 +47,7 @@ LSN supports string concatenation using the '+' operator with two expressions wi
 
 ### Collection Value Access Expression
 
-    ⌈expression for collection⌋ 
+    ⌈expression for collection⌋[⌈expression for index⌋]
 
 ### Function Expressions
 

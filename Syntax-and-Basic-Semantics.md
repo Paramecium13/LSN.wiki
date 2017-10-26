@@ -144,5 +144,13 @@ definition declarations and event definition declarations. Script object declara
     }
 
 ### Event Listeners
+**Syntax**
+    on [name]([parameter_0 name] : [parameter_0 type], ..., [parameter_n name] : [parameter_n type]){
+        [body]
+    }
 
 ### States
+**Syntax**
+    state [name]{
+        [body]
+    }

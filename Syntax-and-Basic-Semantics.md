@@ -88,6 +88,7 @@ definition declarations and event definition declarations. Script object declara
 
 ## Structs
 **Syntax**
+
     struct [name] {
         [Field_0 Name] : [Field_0 Type],
         ...,
@@ -96,6 +97,7 @@ definition declarations and event definition declarations. Script object declara
 
 ## Records
 **Syntax**
+
     record [name] {
         [Field_0 Name] : [Field_0 Type],
         ...,
@@ -105,52 +107,62 @@ definition declarations and event definition declarations. Script object declara
 
 ## Functions
 **Syntax**
+
     fn [name]([parameter_0_name] : [parameter_0 type], ..., [parameter_n name] : [parameter_n type]) -> [return type] {
         [Function Body]
     }
 
 ## Host Interfaces
 **Syntax**
+
     HostInterface [name] {
         [method and event definitions]
     }
 
 ### Method Definitions
 **Syntax**
+
     fn [name]([parameter_0 name] : [parameter_0 type], ..., [parameter_n name] : [parameter_n type]) -> [return type];
 
 ### Event Definitions
 **Syntax**
+
     event [name]([parameter_0 name] : [parameter_0 type], ..., [parameter_n name] : [parameter_n type]);
 
 ## Script Objects
 **Syntax**
+
     ScriptObject [name] < [HostInterface] {
         [body]
     }
 
 ### Properties
 **Syntax**
+
     property [name] : [type];
 
 ### Fields
 **Syntax**
+
     mut [name] : [type];
 
 ### Methods
 **Syntax**
+
     fn [name]([parameter_0 name] : [parameter_0 type], ..., [parameter_n name] : [parameter_n type]) -> [return type]{
         [body]
     }
 
 ### Event Listeners
 **Syntax**
+
     on [name]([parameter_0 name] : [parameter_0 type], ..., [parameter_n name] : [parameter_n type]){
         [body]
     }
 
 ### States
 **Syntax**
+
     state [name]{
         [body]
     }

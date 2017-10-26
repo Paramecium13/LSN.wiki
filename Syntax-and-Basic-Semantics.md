@@ -1,4 +1,4 @@
-The syntactic elements of LSN can be divided into two categories. The first category, executable syntax elements, can be, after being reified and loaded, executed by the interpreter. The second category, declarative syntax elements, define types and functions that can be used in other parts of the code.
+The syntactic elements of LSN can be divided into two categories. The first category, executable syntax elements, can, after being reified and loaded, be executed by the interpreter. The second category, declarative syntax elements, define types and functions that can be used in other parts of the code.
 
 # Executable Syntax Elements
 LSN contains three main categories of executable syntax elements. *Expressions* are evaluated and return a value. They often contain other expressions. Expressions cannot be placed alone in a script or function body. *Statements* tell the interpreter to do something, such as assign a value to a variable or display a message. Most of them contain at least one expression. *Control structures* contain statements, other control structures (statements and control structures are collectively referred to as *components*) and often a set number of expressions. Control structures consist of two parts, the head, which contains the keyword(s) that identify it and often one or more expressions, and the body, which contains the components that are executed, depending on the results of the expression(s) in the head.
@@ -69,7 +69,8 @@ There are currently five different possibilities for the destination parameters.
 ## Control Structures
 
 # Declarative Syntax Elements
-LSN currently supports three types of declarations, structs, records, and functions. Other declarations, such as enums and quests are planned.
+LSN currently supports five top level types of declarations: structs, records, functions, host interfaces, and script objects. Other declarations, such as enums and quests (maybe...) are planned. Host interface and script object declarations both include sub-declarations. Host interface declarations can contain two different sub-declarations: method 
+definition declarations and event definition declarations. Script object declarations can contain five different types of sub-declarations: properties, fields, methods, event listeners, and states, which can contain methods and event listeners.
 
 ## Structs
 
@@ -79,3 +80,16 @@ LSN currently supports three types of declarations, structs, records, and functi
 
 ## Functions
 
+## Host Interfaces
+
+## Script Objects
+
+### Properties
+
+### Fields
+
+### Methods
+
+### Event Listeners
+
+### States

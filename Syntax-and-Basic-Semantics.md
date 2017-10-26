@@ -108,7 +108,7 @@ definition declarations and event definition declarations. Script object declara
 ## Functions
 **Syntax**
 
-    fn [name]([parameter_0_name] : [parameter_0 type], ..., [parameter_n name] : [parameter_n type]) -> [return type] {
+    fn [name]([param_0_name] : [param_0 type], ..., [param_n name] : [param_n type]) -> [return type] {
         [Function Body]
     }
 
@@ -122,12 +122,12 @@ definition declarations and event definition declarations. Script object declara
 ### Method Definitions
 **Syntax**
 
-    fn [name]([parameter_0 name] : [parameter_0 type], ..., [parameter_n name] : [parameter_n type]) -> [return type];
+    fn [name]([param_0 name] : [param_0 type], ..., [param_n name] : [param_n type]) -> [return type];
 
 ### Event Definitions
 **Syntax**
 
-    event [name]([parameter_0 name] : [parameter_0 type], ..., [parameter_n name] : [parameter_n type]);
+    event [name]([param_0 name] : [param_0 type], ..., [param_n name] : [param_n type]);
 
 ## Script Objects
 **Syntax**
@@ -149,14 +149,14 @@ definition declarations and event definition declarations. Script object declara
 ### Methods
 **Syntax**
 
-    fn [name]([parameter_0 name] : [parameter_0 type], ..., [parameter_n name] : [parameter_n type]) -> [return type]{
+    fn [name]([param_0 name] : [param_0 type], ..., [param_n name] : [param_n type]) -> [return type]{
         [body]
     }
 
 ### Event Listeners
 **Syntax**
 
-    on [name]([parameter_0 name] : [parameter_0 type], ..., [parameter_n name] : [parameter_n type]){
+    on [name]([param_0 name] : [param_0 type], ..., [param_n name] : [param_n type]){
         [body]
     }
 

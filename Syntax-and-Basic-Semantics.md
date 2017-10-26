@@ -16,12 +16,64 @@ LSN has all the arithmetic expressions that C# does, as well as the exponentiati
 The operator precedence and associativity follows standard practice (the associativity needs to be tested).
 Arithmetic expressions are of the form
 
-    [expression1] [operator] [expression2]
+    [expression0] [operator] [expression1]
 
 where the expressions have a return type of int or double (they do not have to match). Arithmetic expressions between two ints return an int and arithmetic expressions that have at least one double return a double.
 
+### Logical Expression
+
+    [expression0] [operator] [expression1]
+
+Operator is '&&' or '||'...
+
+### Not Expression
+
+    ![expression]
+
+### Comparison Expressions
+
+    [expression0] [comparison] [expression1]
+
+Comparison can be: '<', '>', '>=', '<=', '==', or '!='...
+
 ### String Expressions
 LSN supports string concatenation using the '+' operator with two expressions with a return type of string. LSN also has string multiplication using the '*'.operator with an expression that returns a string on the left and one that returns an int on the right. String multiplication returns the string on the left concatenated with itself the value of the int times. Bad things may happen if the int is negative.
+
+### Field Expressions
+
+**Syntax**
+
+    [expression for container].[field name]
+
+### Function Expressions
+
+**Syntax**
+
+    [function name]([expression for parameter 0], ..., [expression for parameter n])
+
+
+    [function name]([name of parameter i] : [expression for parameter i], ...,[name of parameter j] :  [expression for parameter j])
+
+### Method Expression
+
+**Syntax**
+
+    [expression for object].[method name]([expression for parameter 0], ..., [expression for parameter n])
+
+
+    [expression for object].[method name]([name of parameter i] : [expression for parameter i], ...,[name of parameter j] :  [expression for parameter j])
+
+### Record/Struct Constructor
+
+**Syntax**
+
+    new [type name] ([field i name] : [expression for field i], ..., [field j name] : [expression for field j])
+
+### List Constructor
+
+**Syntax**
+
+    new List<[type name]>()
 
 ## Statements
 

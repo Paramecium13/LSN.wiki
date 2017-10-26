@@ -38,7 +38,7 @@ Reassignment statements assign the result of an expression to an existing variab
 
 **Syntax**
 
-    [variable name] = [expression]
+    [variable name] = [expression];
 
 LSN currently does not support the syntactic shortcuts '+=', '-=', etc.
 
@@ -47,7 +47,7 @@ The goto statement changes the location of the player, or an other character on 
 
 **Syntax**
 
-    (actor) goto [destination]
+    (actor) goto [destination];
 
 There are currently five different possibilities for the destination parameters.
 
@@ -110,14 +110,38 @@ definition declarations and event definition declarations. Script object declara
     }
 
 ## Host Interfaces
+**Syntax**
+    HostInterface [name] {
+        [method and event definitions]
+    }
+
+### Method Definitions
+**Syntax**
+    fn [name]([parameter_0 name] : [parameter_0 type], ..., [parameter_n name] : [parameter_n type]) -> [return type];
+
+### Event Definitions
+**Syntax**
+    event [name]([parameter_0 name] : [parameter_0 type], ..., [parameter_n name] : [parameter_n type]);
 
 ## Script Objects
+**Syntax**
+    ScriptObject [name] < [HostInterface] {
+        [body]
+    }
 
 ### Properties
+**Syntax**
+    property [name] : [type];
 
 ### Fields
+**Syntax**
+    mut [name] : [type];
 
 ### Methods
+**Syntax**
+    fn [name]([parameter_0 name] : [parameter_0 type], ..., [parameter_n name] : [parameter_n type]) -> [return type]{
+        [body]
+    }
 
 ### Event Listeners
 

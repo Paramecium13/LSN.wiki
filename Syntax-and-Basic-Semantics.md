@@ -53,19 +53,19 @@ LSN supports string concatenation using the '+' operator with two expressions wi
 
 **Syntax**
 
-    ⌈function name⌋(⌈expression for parameter 0⌋, ..., ⌈expression for parameter n⌋)
+    ⌈function name⌋(⌈expression for param 0⌋, ..., ⌈expression for param n⌋)
 
 
-    ⌈function name⌋(⌈name of parameter i⌋ : ⌈expression for parameter i⌋, ...,⌈name of parameter j⌋ :  ⌈expression for parameter j⌋)
+    ⌈function name⌋(⌈name of param i⌋ : ⌈expression for param i⌋, ...,⌈name of param j⌋ :  ⌈expression for param j⌋)
 
 ### Method Expression
 
 **Syntax**
 
-    ⌈expression for object⌋.⌈method name⌋(⌈expression for parameter 0⌋, ..., ⌈expression for parameter n⌋)
+    ⌈expression for object⌋.⌈method name⌋(⌈expression for param 0⌋, ..., ⌈expression for param n⌋)
 
 
-    ⌈expression for object⌋.⌈method name⌋(⌈name of parameter i⌋ : ⌈expression for parameter i⌋, ...,⌈name of parameter j⌋ :  ⌈expression for parameter j⌋)
+    ⌈expression for object⌋.⌈method name⌋(⌈name of param i⌋ : ⌈expression for param i⌋, ...,⌈name of param j⌋ :  ⌈expression for param j⌋)
 
 ### Record/Struct Constructor
 

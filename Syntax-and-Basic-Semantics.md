@@ -68,17 +68,46 @@ There are currently five different possibilities for the destination parameters.
 
 ## Control Structures
 
+### If-Else Structure
+
+### For Loop
+
+### While Loop
+
+### Choice Structure
+
+### Match Structure
+Not yet implemented...
+
+### Case Structure
+Not yet implemented...
+
 # Declarative Syntax Elements
 LSN currently supports five top level types of declarations: structs, records, functions, host interfaces, and script objects. Other declarations, such as enums and quests (maybe...) are planned. Host interface and script object declarations both include sub-declarations. Host interface declarations can contain two different sub-declarations: method 
 definition declarations and event definition declarations. Script object declarations can contain five different types of sub-declarations: properties, fields, methods, event listeners, and states, which can contain methods and event listeners.
 
 ## Structs
-
+**Syntax**
+    struct [name] {
+        [Field_0 Name] : [Field_0 Type],
+        ...,
+        [Field_n Name] : [Field_n Type]
+    }
 
 ## Records
+**Syntax**
+    record [name] {
+        [Field_0 Name] : [Field_0 Type],
+        ...,
+        [Field_n Name] : [Field_n Type]
+    }
 
 
 ## Functions
+**Syntax**
+    fn [name]([parameter_0_name] : [parameter_0 type], ..., [parameter_n name] : [parameter_n type]) -> [return type] {
+        [Function Body]
+    }
 
 ## Host Interfaces
 

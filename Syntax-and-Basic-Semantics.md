@@ -45,6 +45,10 @@ LSN supports string concatenation using the '+' operator with two expressions wi
 
     [expression for container].[field name]
 
+### Collection Value Access Expression
+
+    [expression for collection] 
+
 ### Function Expressions
 
 **Syntax**
@@ -262,25 +266,25 @@ For information on the meaning and use of script objects, see the associated pag
 ### Fields
 **Syntax**
 
-    mut [name] : [type];
+    mut ⌈name⌋ : ⌈type⌋;
 
 ### Methods
 **Syntax**
 
-    fn [name]([param_0 name] : [param_0 type], ..., [param_n name] : [param_n type]) -> [return type]{
-        [body]
+    fn ⌈name⌋(⌈param_0 name⌋ : ⌈param_0 type⌋, ..., ⌈param_n name⌋ : ⌈param_n type⌋) -> ⌈return type⌋{
+        ⌈body⌋
     }
 
 ### Event Listeners
 **Syntax**
 
-    on [name]([param_0 name] : [param_0 type], ..., [param_n name] : [param_n type]){
-        [body]
+    on ⌈name⌋(⌈param_0 name⌋ : ⌈param_0 type⌋, ..., ⌈param_n name⌋ : ⌈param_n type⌋){
+        ⌈body⌋
     }
 
 ### States
 **Syntax**
 
-    state [name]{
-        [body]
+    state ⌈name⌋{
+        ⌈body⌋
     }

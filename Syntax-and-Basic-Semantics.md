@@ -283,6 +283,7 @@ For information on the meaning and use of script objects, see the associated pag
     }
 
 ### States
+...
 **Syntax**
 
     state ⌈name⌋{

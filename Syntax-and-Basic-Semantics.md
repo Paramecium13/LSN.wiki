@@ -6,7 +6,7 @@ LSN contains three main categories of executable syntax elements. *Expressions* 
 ## Expressions
 LSN is a strongly typed language, all expressions have a type that is know at reification time.
 ### Constant Expressions
-Constant expressions consist of a constant value. Some types, such as strings and numbers, can be written directly in the source code, others, such as struct and record values, are only produced by reifier optimizations (namely [Constant Folding](https://en.wikipedia.org/wiki/Constant_folding)). See the page on built in types (not yet added) for their syntax.
+Constant expressions consist of a constant value. Some types, such as strings and numbers, can be written directly in the source code, others, such as struct and record values, are only produced by reifier optimizations (namely ⌈Constant Folding⌋(https://en.wikipedia.org/wiki/Constant_folding)). See the page on built in types (not yet added) for their syntax.
 
 ### Variable Expressions
 Variable expressions refer to the value of a specific variable. They are written simply as the name of the variable they refer to.
@@ -16,23 +16,23 @@ LSN has all the arithmetic expressions that C# does, as well as the exponentiati
 The operator precedence and associativity follows standard practice (the associativity needs to be tested).
 Arithmetic expressions are of the form
 
-    [expression0] [operator] [expression1]
+    ⌈expression0⌋ ⌈operator⌋ ⌈expression1⌋
 
 where the expressions have a return type of int or double (they do not have to match). Arithmetic expressions between two ints return an int and arithmetic expressions that have at least one double return a double.
 
 ### Logical Expression
 
-    [expression0] [operator] [expression1]
+    ⌈expression0⌋ ⌈operator⌋ ⌈expression1⌋
 
 Operator is '&&' or '||'...
 
 ### Not Expression
 
-    ![expression]
+    !⌈expression⌋
 
 ### Comparison Expressions
 
-    [expression0] [comparison] [expression1]
+    ⌈expression0⌋ ⌈comparison⌋ ⌈expression1⌋
 
 Comparison can be: '<', '>', '>=', '<=', '==', or '!='...
 
@@ -43,41 +43,41 @@ LSN supports string concatenation using the '+' operator with two expressions wi
 
 **Syntax**
 
-    [expression for container].[field name]
+    ⌈expression for container⌋.⌈field name⌋
 
 ### Collection Value Access Expression
 
-    [expression for collection] 
+    ⌈expression for collection⌋ 
 
 ### Function Expressions
 
 **Syntax**
 
-    [function name]([expression for parameter 0], ..., [expression for parameter n])
+    ⌈function name⌋(⌈expression for parameter 0⌋, ..., ⌈expression for parameter n⌋)
 
 
-    [function name]([name of parameter i] : [expression for parameter i], ...,[name of parameter j] :  [expression for parameter j])
+    ⌈function name⌋(⌈name of parameter i⌋ : ⌈expression for parameter i⌋, ...,⌈name of parameter j⌋ :  ⌈expression for parameter j⌋)
 
 ### Method Expression
 
 **Syntax**
 
-    [expression for object].[method name]([expression for parameter 0], ..., [expression for parameter n])
+    ⌈expression for object⌋.⌈method name⌋(⌈expression for parameter 0⌋, ..., ⌈expression for parameter n⌋)
 
 
-    [expression for object].[method name]([name of parameter i] : [expression for parameter i], ...,[name of parameter j] :  [expression for parameter j])
+    ⌈expression for object⌋.⌈method name⌋(⌈name of parameter i⌋ : ⌈expression for parameter i⌋, ...,⌈name of parameter j⌋ :  ⌈expression for parameter j⌋)
 
 ### Record/Struct Constructor
 
 **Syntax**
 
-    new [type name] ([field i name] : [expression for field i], ..., [field j name] : [expression for field j])
+    new ⌈type name⌋ (⌈field i name⌋ : ⌈expression for field i⌋, ..., ⌈field j name⌋ : ⌈expression for field j⌋)
 
 ### List Constructor
 
 **Syntax**
 
-    new List<[type name]>()
+    new List<⌈type name⌋>()
 
 ## Statements
 
@@ -85,7 +85,7 @@ LSN supports string concatenation using the '+' operator with two expressions wi
 Assignment statements assign the result of an expression to a new variable and optionally declare if the variable is mutable (if it can be assigned a different value later on). 
 **Syntax**
 
-    let (mut) [variable name] = [expression];
+    let (mut) ⌈variable name⌋ = ⌈expression⌋;
 
 If the key word 'mut' is present, it indicates that the variable is mutable. The type of the variable is inferred from the expression.
 
@@ -94,7 +94,7 @@ Reassignment statements assign the result of an expression to an existing variab
 
 **Syntax**
 
-    [variable name] = [expression];
+    ⌈variable name⌋ = ⌈expression⌋;
 
 LSN currently does not support the syntactic shortcuts '+=', '-=', etc.
 
@@ -103,28 +103,28 @@ The goto statement changes the location of the player, or an other character on 
 
 **Syntax**
 
-    (actor) goto [destination];
+    (actor) goto ⌈destination⌋;
 
 There are currently five different possibilities for the destination parameters.
 
-    [map]
-    [map] ` [label]
-    [map] ` [x] ` [y]
-    [label]
-    [x] ` [y]
+    ⌈map⌋
+    ⌈map⌋ ` ⌈label⌋
+    ⌈map⌋ ` ⌈x⌋ ` ⌈y⌋
+    ⌈label⌋
+    ⌈x⌋ ` ⌈y⌋
 
-[map] is an expression that returns the name of the map to go to.
+⌈map⌋ is an expression that returns the name of the map to go to.
 
-[label] is an expression that returns the name of the label to go to (on the current map or a different map). I plan to add the ability to place labels at points on maps.
+⌈label⌋ is an expression that returns the name of the label to go to (on the current map or a different map). I plan to add the ability to place labels at points on maps.
 
-[x] is an expression that returns the x coordinate.
+⌈x⌋ is an expression that returns the x coordinate.
 
-[y] is an expression that returns the y coordinate.
+⌈y⌋ is an expression that returns the y coordinate.
 
 ### Return Statement
 **Syntax**
 
-    return [value];
+    return ⌈value⌋;
 
 If the return statement is in a function or event that returns a value, then it must have a value. Additionally, the type of the value must match the return type specified by the function or method.
 
@@ -144,7 +144,7 @@ The next statement causes the innermost loop to go directly to its next iteratio
 The Set State Statement can only be used in a method or event listener inside a script object or one of its states. It changes the current state of its containing script object. For more information on script objects and states, see the 'Script Objects' page on this wiki.
 **Syntax**
 
-   SetState [state];
+   SetState ⌈state⌋;
 
 where 'state' is the name of the state to which the script object is set.
 
@@ -153,14 +153,14 @@ where 'state' is the name of the state to which the script object is set.
 ### If-Else Structure
 **Syntax**
 
-    if([condition]) {
-        [body]
+    if(⌈condition⌋) {
+        ⌈body⌋
     }
-    else if ([condition]){
-        [body]
+    else if (⌈condition⌋){
+        ⌈body⌋
     }
     else {
-        [body]
+        ⌈body⌋
     }
 
 It can have any number of 'else if' blocks but can only have one 'else' block, which must be after all the 'else if' blocks.
@@ -168,27 +168,27 @@ It can have any number of 'else if' blocks but can only have one 'else' block, w
 ### For Loop
 **Syntax**
 
-    for([assignment] ` [condition] ` [reassignment]) {
-        [body]
+    for(⌈assignment⌋ ` ⌈condition⌋ ` ⌈reassignment⌋) {
+        ⌈body⌋
     }
 
 
 ### While Loop
 **Syntax**
 
-    while([condition]){
-        [body]
+    while(⌈condition⌋){
+        ⌈body⌋
     }
 
 ### Choice Structure
 **Syntax**
 
     choice {
-        [string expression] -> {
-            [body]
+        ⌈string expression⌋ -> {
+            ⌈body⌋
         }
-        [condition] : [string expression] -> {
-            [body]
+        ⌈condition⌋ : ⌈string expression⌋ -> {
+            ⌈body⌋
         }
     }
 
@@ -205,27 +205,27 @@ definition declarations and event definition declarations. Script object declara
 ## Structs
 **Syntax**
 
-    struct [name] {
-        [Field_0 Name] : [Field_0 Type],
+    struct ⌈name⌋ {
+        ⌈Field_0 Name⌋ : ⌈Field_0 Type⌋,
         ...,
-        [Field_n Name] : [Field_n Type]
+        ⌈Field_n Name⌋ : ⌈Field_n Type⌋
     }
 
 ## Records
 **Syntax**
 
-    record [name] {
-        [Field_0 Name] : [Field_0 Type],
+    record ⌈name⌋ {
+        ⌈Field_0 Name⌋ : ⌈Field_0 Type⌋,
         ...,
-        [Field_n Name] : [Field_n Type]
+        ⌈Field_n Name⌋ : ⌈Field_n Type⌋
     }
 
 
 ## Functions
 **Syntax**
 
-    fn [name]([param_0_name] : [param_0 type], ..., [param_n name] : [param_n type]) -> [return type] {
-        [Function Body]
+    fn ⌈name⌋(⌈param_0_name⌋ : ⌈param_0 type⌋, ..., ⌈param_n name⌋ : ⌈param_n type⌋) -> ⌈return type⌋ {
+        ⌈Function Body⌋
     }
 
 The body of the function consists of the control structures and/or statements that are executed when it is called.
@@ -233,8 +233,8 @@ The body of the function consists of the control structures and/or statements th
 ## Host Interfaces
 **Syntax**
 
-    HostInterface [name] {
-        [body]
+    HostInterface ⌈name⌋ {
+        ⌈body⌋
     }
 
 The body of a host interface consists of its method definitions and/or event definitions. For information on the meaning and use of host interfaces, see the associated page(s) on this wiki.
@@ -242,18 +242,18 @@ The body of a host interface consists of its method definitions and/or event def
 ### Method Definitions
 **Syntax**
 
-    fn [name]([param_0 name] : [param_0 type], ..., [param_n name] : [param_n type]) -> [return type];
+    fn ⌈name⌋(⌈param_0 name⌋ : ⌈param_0 type⌋, ..., ⌈param_n name⌋ : ⌈param_n type⌋) -> ⌈return type⌋;
 
 ### Event Definitions
 **Syntax**
 
-    event [name]([param_0 name] : [param_0 type], ..., [param_n name] : [param_n type]);
+    event ⌈name⌋(⌈param_0 name⌋ : ⌈param_0 type⌋, ..., ⌈param_n name⌋ : ⌈param_n type⌋);
 
 ## Script Objects
 **Syntax**
 
-    ScriptObject [name] < [HostInterface] {
-        [body]
+    ScriptObject ⌈name⌋ < ⌈HostInterface⌋ {
+        ⌈body⌋
     }
 
 For information on the meaning and use of script objects, see the associated page(s) on this wiki.
@@ -261,7 +261,7 @@ For information on the meaning and use of script objects, see the associated pag
 ### Properties
 **Syntax**
 
-    property [name] : [type];
+    property ⌈name⌋ : ⌈type⌋;
 
 ### Fields
 **Syntax**
@@ -283,7 +283,6 @@ For information on the meaning and use of script objects, see the associated pag
     }
 
 ### States
-...
 **Syntax**
 
     state ⌈name⌋{

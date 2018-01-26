@@ -1,5 +1,5 @@
 ...
-
+# Interfaces
 In order for a game to run LSN scripts, it needs to implement three different interfaces to use LSN.
 
 ## _IInterpreter_
@@ -20,3 +20,6 @@ is the entry point for executing LSN code...
 
 
 ## _IHostInterface_
+
+# Running LSN Code
+

@@ -25,6 +25,15 @@ As with _IInterpreter_, LSN provides a partially implemented version of _IResour
 
 
 ## _IHostInterface_
+Thr partial implementation of this is incomplete and should not be used in its current state.
+
+IHostInterface has three methods that need to be implemented:
+* **_LsnValue CallMethod(string name, LsnValue[] arguments)_**: This method calls a host interface method, which is implemented in the game's code... It returns the value that the host interface method returms; if it does not have a return type, it should return LsnValue.Nil.
+* **_void SubscribeToEvent(string eventName, ScriptObject eventListener)_**: This method is used to subscribe the provided script object to this host interface's event with the given name.
+* **_void UnsubscribeToEvent(string eventName, ScriptObject eventListener)_**: This method is used to unsubscribe the provided script object from this host interface's event with the given name.
+
+
+Additionally, it needs to provide a way for the game to raise an event.
 
 # Running LSN Code
 

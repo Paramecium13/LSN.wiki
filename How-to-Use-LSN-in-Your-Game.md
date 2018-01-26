@@ -17,6 +17,11 @@ is the entry point for executing LSN code...
 
 
 ## _IResourceManager_
+As with _IInterpreter_, LSN provides a partially implemented version of _IResourceManager_, named _ResourceManager_. It has four abstract methods that need to be implemented.
+* **_ScriptObject GetUniqueScriptObject(string name)_**: This method loads the instance of a unique script object from the saved game. Perhapse the method should also have a parameter for the path of the script file where the unique script object is defined; I think I've gone back and forth on this.
+* **_LsnResourceThing GetResourceFromFile(string path)_**: This method loads a binary LSN file from wherever the game stores it. ...
+* **_LsnValue[] LoadValues(string id)_**: This method and the following method are part of a feature that is not fully implemented. When it is fully implemented, it will allow LSN functions to load and save some or all of their variables in the game's save file.
+* **_SaveValues(LsnValue[] values, string id)_**: See above.
 
 
 ## _IHostInterface_

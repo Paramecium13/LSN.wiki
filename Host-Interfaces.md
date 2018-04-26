@@ -3,15 +3,15 @@ Host interfaces are bridges between the game engine and LSN. Each instance of a 
 While LSN host interface definitions must be created and modified with caution, the definitions and accompanying documentation should be readily visible to scripters so they can write code that correctly interacts with the game engine.
 
 # Host Interface Definitions
-In contrast to the complexities of properly connecting a host interface to the game engine, the definition of a host interface in LSN is refreshingly simple. A host interface definition consists of a name, zero or more method definitions, and zero or more event definitions.
+In contrast to the complexities of properly connecting a host interface to the game engine, the definition of a host interface in LSN is refreshingly simple. A host interface definition consists of a name, zero or more method definitions, and zero or more event definitions. Below is the syntax for a host interface definition.
 
-    Host Interface MyHostInterface
+    Host Interface MyHostInterfaceName
     {
      
            // Method and Event definitions.
     
     }
-
+The keywords *Host* and *Interface* are not case sensitive (but the names of host interfaces and of their events and methods are) and can even be written as one word. The event and method definitions, contained between the curly braces, do not have to be in any sort of order.
 ## Method Definitions
 
 

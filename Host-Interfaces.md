@@ -44,7 +44,7 @@ Here is an example host interface definition, with comments documenting the func
         /* This event fires when the actor is attacked. 'attacker' is the actor
         who attacked this actor, 'damage' is the amount of damage inflicted, 
         and 'fatal' is whether this attack kills the actor. Note: if this
-        attack kills, the actor, this event fires (and all of its listeners
+        attack kills the actor, this event fires (and all of its listeners
         must finish) before the 'Died' event fires. */
         event Attacked(attacker : IActor, damage : int, fatal : bool);
     }

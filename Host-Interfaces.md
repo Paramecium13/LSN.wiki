@@ -13,6 +13,6 @@ In contrast to the complexities of properly connecting a host interface to the g
     }
 The keywords *Host* and *Interface* are not case sensitive (but the names of host interfaces and of their events and methods are) and can even be written as one word. The event and method definitions, contained between the curly braces, do not have to be in any sort of order.
 ## Method Definitions
-
+Method definitions in a host interface are the same as function definitions or script class method definitions except that they do not contain a body. This is because the game engine is responsible for implementing the methods. The definition of a method consists of the keyword *fn*, followed by the name of the function, then a set of parenthesis. Inside the parenthesis are the method's parameters, with the name of the parameter being followed by a colon then by its type, and with the parameters being separated by commas (NOT comas).
 
 ## Event Definitions

@@ -49,6 +49,7 @@ Here is an example host interface definition, with comments documenting the func
         event Attacked(attacker : IActor, damage : int, fatal : bool);
     }
 
-# Game engine stuff...
+# Connecting A Host Interface to the Game Engine
+...
 
 

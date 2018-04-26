@@ -24,6 +24,7 @@ Event definitions look similar to method definitions except event definitions us
 
 # Example
 Here is an example host interface definition, with comments documenting the functions, methods, parameters, and return values.
+
     // Represents an actor...
     Host Interface IActor
     {

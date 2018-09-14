@@ -37,7 +37,7 @@ Operator is '&&' or '||'...
 Comparison can be: '<', '>', '>=', '<=', '==', or '!='...
 
 ### String Expressions
-LSN supports string concatenation using the '+' operator with two expressions with a return type of string. LSN also has string multiplication using the '*'.operator with an expression that returns a string on the left and one that returns an int on the right. String multiplication returns the string on the left concatenated with itself the value of the int times. Bad things may happen if the int is negative.
+LSN supports string concatenation using the '+' operator with two expressions with a return type of string. LSN also has string multiplication using the '*' operator with an expression that returns a string on the left and one that returns an int on the right. String multiplication returns the string on the left concatenated with itself the value of the int times. Bad things may happen if the int is negative.
 
 ### Field Expressions
 
@@ -73,6 +73,8 @@ LSN supports string concatenation using the '+' operator with two expressions wi
 
     new ⌈type name⌋ (⌈field i name⌋ : ⌈expression for field i⌋, ..., ⌈field j name⌋ : ⌈expression for field j⌋)
 
+    new ⌈type name⌋ (⌈expression for field 1⌋, ...,⌈expression for field n⌋)
+
 ### List Constructor
 
 **Syntax**
@@ -91,6 +93,8 @@ If the key word 'mut' is present, it indicates that the variable is mutable. The
 
 ### Reassignment Statement
 Reassignment statements assign the result of an expression to an existing variable. The variable of a reassignment statement must already exist and be mutable. Additionally, the type of the expression must match the type of the variable.
+
+Reassignment statements can also change the value of a field in a script class or a struct.
 
 **Syntax**
 
@@ -178,6 +182,21 @@ It can have any number of 'else if' blocks but can only have one 'else' block, w
     }
 
 
+I will be switching to the following syntax soon.
+
+    for ⌈variable name⌋ in ⌈collection or range⌋
+    {
+        ⌈body⌋
+    }
+
+Where 'collection' is an expression that returns a collection (vector or list) and range is a range expression, as shown below
+
+    ⌈int expression 1⌋..⌈int expression 2⌋
+
+Or, maybe also
+
+    ⌈int expression 1⌋ to ⌈int expression 2⌋
+
 ### While Loop
 
 **Syntax**
@@ -194,11 +213,15 @@ It can have any number of 'else if' blocks but can only have one 'else' block, w
         ⌈string expression⌋ -> {
             ⌈body⌋
         }
-        ⌈condition⌋ : ⌈string expression⌋ -> {
+        ...
+        ⌈condition (optional)⌋ : ⌈string expression⌋ -> {
             ⌈body⌋
         }
     }
+A *branch* consists of an optional *condition* (an expression that returns a bool), a *prompt* (an expression that returns a string), and a *body* (LSN code). A choice structure can have any number of branches.
 
+**Semantics**
+When executed, the choice structure displays the prompts for all branches whose condition evaluates to true or that lack a condition to the player. When the player selects a prompt, the corresponding body will be executed. 
 ### Match Structure
 Not yet implemented...
 

@@ -221,6 +221,7 @@ Or, maybe also
 A *branch* consists of an optional *condition* (an expression that returns a bool), a *prompt* (an expression that returns a string), and a *body* (LSN code). A choice structure can have any number of branches.
 
 **Semantics**
+
 When executed, the choice structure displays the prompts for all branches whose condition evaluates to true or that lack a condition to the player. When the player selects a prompt, the corresponding body will be executed. 
 ### Match Structure
 Not yet implemented...

@@ -17,7 +17,9 @@ Methods can be marked as 'abstract' or 'virtual'. An abstract method is not impl
 
 ## Event Listeners
 Event listeners are another type of member in script classes. They look similar to methods in that they have a name, parameters, and code. However, unlike methods they are declared with the keyword *on*, they cannot have a return type, and 
-they cannot be directly called. Additionally, each event listener's signature (i.e. name and parameters) must match the signature of an event declared in its script class's host. Therefore, script classes without a host cannot have event listeners. An event listener's code is executed when its object's host fires the event it is listening to.
+they cannot be directly called. Additionally, each event listener's signature (i.e. name and parameters) must match the signature of an event declared in its script class's host. Therefore, script classes without a host cannot have event listeners.
+
+An event listener's code is executed when its object's host fires the event it is listening to.
 
 ## States
 

@@ -31,6 +31,7 @@
 
 ### Example 1B
 Now lets add an input parameter to our mixin. Lets make it have a name that it will use in its *Say* statement. We'll add a field to the mixin called *MyName*.
+
     // mixins/src/greeter.lsn
     mixin Greeter {
         MyName : string; // field
@@ -42,6 +43,7 @@ Now lets add an input parameter to our mixin. Lets make it have a name that it w
     }
     
 Now in our script class's import structure, we add an *in* structure...
+
     // src/MyScript.lsn
     import "greeter"
     Host interface ICharacter {

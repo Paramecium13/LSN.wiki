@@ -1,6 +1,6 @@
-
-
-
+# Introduction
+Mixins offer a unique and powerful way to reuse code.
+# Examples
 ### Example 1A
 
     // mixins/src/greeter.lsn
@@ -98,7 +98,9 @@ Now in our script class's import structure, we add an *in* structure...
         }
     }
 
+# Misc. Notes
 
+* Mixins are not types and thus do not offer a means to implement polymorphism. I would like to implement polymorphism in the future though.
 
 
 

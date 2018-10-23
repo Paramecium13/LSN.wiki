@@ -16,7 +16,7 @@ LSN is a statically typed language, every variable, parameter, field and propert
 ## Collection Types
 
 ### Vectors
-Vectors contain a fixed number of objects of a specified type. Their contents cannot be modified. They are passed by reference. Vectors should not be used to store instances of a mutable type (e.g. a record type or a list type).
+Vectors contain a fixed number of objects of a specified type. Their contents cannot be modified. They are passed by reference. Vectors should not be used to store instances of a mutable type (e.g. a struct type or a list type).
 
 ### Lists
 Lists contain a variable number of objects of a specified type. Their contents can be modified. They are passed by reference.

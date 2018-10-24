@@ -6,22 +6,22 @@ LSN uses the "standard" definitions used by many programming languages for: iden
     file member = using statement | function | type definition;
     using statement = (*current*) "#using", string literal ||
                       (*planned*) "using", string literal, ";";
-    type definition = struct/record definition | host interface definition | script class definition;
+    type definition = struct/record definition | host interface definition |
+        script class definition;
     struct/record definition = ("struct" | "record"), "{", parameters, "}";
     parameters = identifier, ":", type, {identifier, ":", type};
     function = function head, body;
     function head = "fn", identifier, "(", [parameters], ")", ["->", (type | "()")];
     
-    host interface definition = ("host", "interface" | "hostinterface"), identifier, "{",
-        {host interface member},
+    host interface definition = ("host", "interface" | "hostinterface"),
+        identifier, "{", {host interface member},
     "}";
     host interface member = interface function | event;
     event = "event", identifier, "(", [parameters], ")", ";";
     interface function = function head, ";";
     
-    script class definition = ["unique"], ("script", "class" | "script class"), identifier, ["<", identifier], "{",
-        {script class member},
-    "}";
+    script class definition = ["unique"], ("script", "class" | "script class"),
+        identifier, ["<", identifier], "{", {script class member},"}";
     script class member = property | field | constructor | script class method |
         event listener | state;
     property = "property", identifier, ":", type, ";";
@@ -32,14 +32,15 @@ LSN uses the "standard" definitions used by many programming languages for: iden
     state = ("auto"), "state", identifier, "{",
         {state member},
     "}";
-    state member = function | event listener (*ToDo: add start block, which runs when entering the state...*);
+    state member = function | event listener
+        (*ToDo: add start block, which runs when entering the state...*);
     
     
     body = "{", {component}, "}";
     component = statement | control structure;
-    statement = (assignment | reassignment | say | call statement | return statement | give statement |
-        goto statement | attach statement | detach statement | set state statement |
-        "break" | "next"), ";";
+    statement = (assignment | reassignment | say | call statement | return statement |
+        give statement | goto statement | attach statement | detach statement |
+        set state statement | "break" | "next"), ";";
     assignment = "let", ["mut"], identifier, "=", expression;
     reassignment = (field access | index access), "=", expression;
     say = "say", expression, 

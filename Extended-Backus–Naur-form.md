@@ -11,7 +11,6 @@ LSN uses the "standard" definitions used by many programming languages for: iden
     parameters = identifier, ":", type, {identifier, ":", type};
     function = function head, body;
     function head = "fn", identifier, "(", [parameters], ")", ["->", (type | "()")];
-    body = "{", {component}, "}";
     
     host interface definition = ("host", "interface" | "hostinterface"), identifier, "{",
         {host interface member},
@@ -36,24 +35,51 @@ LSN uses the "standard" definitions used by many programming languages for: iden
     state member = function | event listener (*ToDo: add start block, which runs when entering the state...*);
     
     
-    body = {component};
+    body = "{", {component}, "}";
     component = statement | control structure;
-    statement = assignment | reassignment | ...;
+    statement = (assignment | reassignment | say | call statement | return statement | give statement |
+        goto statement | attach statement | detach statement | set state statement |
+        "break" | "next"), ";";
+    assignment = "let", ["mut"], identifier, "=", expression;
+    reassignment = (field access | index access), "=", expression;
+    say = "say", expression, 
+        (["with", expression],["as", expression] | ["as", expression], ["with", expression]);
+    call statement = (function call | method call);
+    return statement = "return", [expression];
+    give statement = give item | give gold;
+    give item = "give", [expression], "item", expression, ["to", expression];
+    give gold = "give", expression, "gold", ["to", expression];
+    goto statement = [expression], "goto", expression, ...;
+    attach statement = "attach", "new", identifier,
+        ((attach properties, attach args) | (attach args, attach properties)),
+        "to", expression;
+    attach properties = ["[",[arguments | named arguments],"]"];
+    attach args = "(",[arguments | named arguments],")";
     
+    detach statement = (*not yet implemented*);
+    set state statement = ("set", "state"| "SetState"), identifier;
     
     control structure = if control | for control | while control | choice control | ...;
     
-    
     choice control = "choice", "{", choice block, {choice block}, "}";
     choice block = [expression, ":" (*the condition, not yet implemented*)],
-        expression (*the text to display*), "{", body, "}"
+        expression (*the text to display*), body;
     
     
-    
-    
-    
-    expression = literal | function call | binary expression | unary expression |
-        identifier (*a variable or an in-scope field or property*) | ...
-    
+    expression = literal | "(", expression, ")" | function call | method call | binary expression |
+        unary expression | identifier (*a variable, unique script class, or an in-scope field or property*) |
+        field access | index access | constructor expression | "this" | "host" | ...;
+    literal = string literal | integer literal | boolean literal | float literal;
+    function call = identifier, ["(", [arguments], ")"];
+    named argument = identifier, ":", expression;
+    named arguments = named argument, {named argument};
+    arguments = expression, {"," expression };
+    method call = expression, ".", identifier, ["(", [arguments], ")"];
+    binary expression = expression, binary operator, expression;
+    binary operator = ...;
+    unary expression = unary operator, expression, ...
+    field access = expression, ".", identifier;
+    index access = expression, "[", expression, "]";
+
     
     

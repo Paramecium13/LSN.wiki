@@ -67,8 +67,9 @@ LSN uses the "standard" definitions used by many programming languages for: iden
         expression (*the text to display*), body;
     
     
-    expression = literal | "(", expression, ")" | function call | method call | binary expression |
-        unary expression | identifier (*a variable, unique script class, or an in-scope field or property*) |
+    expression = literal | "(", expression, ")" | function call | method call |
+        binary expression | unary expression |
+        identifier (*a variable, unique script class, or an in-scope field or property*) |
         field access | index access | constructor expression | "this" | "host" | ...;
     literal = string literal | integer literal | boolean literal | float literal;
     function call = identifier, ["(", [arguments], ")"];

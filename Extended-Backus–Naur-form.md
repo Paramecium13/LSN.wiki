@@ -63,7 +63,7 @@ LSN uses the "standard" definitions used by many programming languages for: iden
     control structure = if control | for control | while control | choice control | ...;
     
     choice control = "choice", "{", choice block, {choice block}, "}";
-    choice block = [expression, ":" (*the condition, not yet implemented*)],
+    choice block = ["when", expression, ":" (*the condition*)],
         expression (*the text to display*), body;
     
     

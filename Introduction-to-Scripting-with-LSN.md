@@ -73,3 +73,5 @@ _A: While it looks like value is constant, it depends on the parameter 'playerNa
 
 Many types of expressions, including the add expressions we used above, contain other expressions. Note that in the line 
 we're (still) discussing, the literal strings `"Hello "` and `"!"`, and the parameter `playerName` are also expressions, the later being a parameter expression. Parameter, literal, and variable expressions (as well as a few others we'll discuss later) are 'primitive' expressions, can be used by themselves or to compose other expressions.
+
+The line `say greeting as characterName;` is another _say_ statement. Instead of using a string literal like the previous one, it uses the variable 'greeting'.

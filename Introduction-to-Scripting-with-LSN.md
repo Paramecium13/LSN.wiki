@@ -1,4 +1,3 @@
-# Intro
 This tutorial is aimed at people with little programing experience. However, I recommend that you try some online tutorials for other languages to help learn about concepts common to all or many programming languages.
 
 ***
@@ -9,7 +8,7 @@ _This is an aside. It contains some information that is related but not always e
 
 #Part 0: Hello LSN!
 Let's get started by looking at some code.
-### Our First Code
+## Our First Code
 
     fn MyFunction()
     {
@@ -33,7 +32,7 @@ _**String:** Some text. To write a string, enclose the text in double quotes._
 The `;` symbol signifies the end of the statement. It's useful because when you are writing a long statement, you can write it in multiple lines--LSN doesn't care about lines, you could even write your whole file in one line if you want to.
 
 Now let's write some code to have a character greet the player by name.
-### Our Second Code
+## Our Second Code
 
     fn Greet(playerName : string, characterName : string)
     {
@@ -51,12 +50,14 @@ Wow; there's a lot of new stuff in there. First, there's now some code between t
 ***
 _**Parameter:** ..._
 ***
+#### Types
 The last piece of the parameter definition is the name of its **_type_**. LSN is a statically typed language. That means that the reifier needs to know the type of every value, parameter, and anything else that has a type (a bunch of other things we'll discuss later). It needs this information so it can make sure we don't make certain kinds of mistakes, like trying to divide by a string.
 ***
 _**Type:** ..._
 ***
 Both of these parameters are of type string (The string we used in our first example was a string literal...).
 
+#### Variables and Expressions
 The line `let greeting = "Hello " + playerName + "!";` is a statement that creates a _**variable**_ named 'greeting'. A variable allows us to save a value that we can use later. Once we create a variable we cannot give it a different value. The word `let` indicates that this statement creates a variable.
 ***
 _**Variable:** ..._

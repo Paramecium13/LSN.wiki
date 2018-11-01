@@ -5,6 +5,8 @@ This tutorial is aimed at people with little programing experience. However, I r
 _**Glossary Definition:** This is a glossary definition! It defines a common term. Some terms may have multiple glossary definitions in this tutorial, with the ones shown earlier being simpler and the ones shown later being more advanced._
 ***
 
+_This is an aside. It contains some information that is related but not always essential to what is being discussed. It is often written in a question and answer form._
+
 #Part 0: Hello LSN!
 Let's get started by looking at some code.
 ### Our First Code
@@ -54,3 +56,18 @@ The last piece of the parameter definition is the name of its **_type_**. LSN is
 _**Type:** ..._
 ***
 Both of these parameters are of type string (The string we used in our first example was a string literal...).
+
+The line `let greeting = "Hello " + playerName + "!";` is a statement that creates a _**variable**_ named 'greeting'. A variable allows us to save a value that we can use later. Once we create a variable we cannot give it a different value. The word `let` indicates that this statement creates a variable.
+***
+_**Variable:** ..._
+***
+The part after the equals sign and before the semicolon is an **_expression_** that calculates what string to show. It does this by adding (i.e. joining together, a.k.a. concatenating) three strings using the plus sign. The first and last strings are string literals but the second is a parameter. When the code runs, that parameter will have a value which can be added to the other strings.
+***
+_**Expression:** ..._
+***
+
+_Q: But wait! If it's a _variable_ why is its value always the same? Shouldn't it be called a constant?
+
+A: While it looks like value is constant, it depends on the parameter 'playerName' and thus is not constant. However if you write a variable whose value actually is constant (i.e. can be computed by the reifier), LSN will actually treat it as a constant and place its value wherever the variable is used._
+
+Expressions can contain other expressions. Note that in this line the literal strings, `"Hello "` and `"!"`, and the parameter `playerName` are also expressions.

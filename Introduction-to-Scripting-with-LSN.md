@@ -70,4 +70,5 @@ _Q: But wait! If it's a _variable_ why is its value always the same? Shouldn't i
 
 _A: While it looks like value is constant, it depends on the parameter 'playerName' and thus is not constant. However if you write a variable whose value actually is constant (i.e. can be computed by the reifier), LSN will actually treat it as a constant and place its value wherever the variable is used._
 
-Expressions can contain other expressions. Note that in this line the literal strings, `"Hello "` and `"!"`, and the parameter `playerName` are also expressions.
+Many types of expressions, including the add expressions we used above, contain other expressions. Note that in the line 
+we're (still) discussing, the literal strings `"Hello "` and `"!"`, and the parameter `playerName` are also expressions, the later being a parameter expression. Parameter, literal, and variable expressions (as well as a few others we'll discuss later) are 'primitive' expressions, can be used by themselves or to compose other expressions.

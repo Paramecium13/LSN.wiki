@@ -67,11 +67,11 @@ The part after the equals sign and before the semicolon is an **_expression_** t
 _**Expression:** ..._
 ***
 
-_Q: But wait! If it's a _variable_ why is its value always the same? Shouldn't it be called a constant?_
+_Q: But wait! If it's a _variable_, why is its value always the same? Shouldn't it be called a constant?_
 
-_A: While it looks like value is constant, it depends on the parameter 'playerName' and thus is not constant. However if you write a variable whose value actually is constant (i.e. can be computed by the reifier), LSN will actually treat it as a constant and place its value wherever the variable is used._
+_A: While it looks like value is constant, it depends on the parameter 'playerName' and thus is not constant. However, if you write a variable whose value actually is constant (i.e. can be computed by the reifier), LSN will actually treat it as a constant and place its value wherever the variable is used._
 
 Many types of expressions, including the add expressions we used above, contain other expressions. Note that in the line 
-we're (still) discussing, the literal strings `"Hello "` and `"!"`, and the parameter `playerName` are also expressions, the later being a parameter expression. Parameter, literal, and variable expressions (as well as a few others we'll discuss later) are 'primitive' expressions, can be used by themselves or to compose other expressions.
+we're (still) discussing, the literal strings `"Hello "` and `"!"`, and the parameter `playerName` are also expressions, the latter being a parameter expression. Parameter, literal, and variable expressions (as well as a few others we'll discuss later) are 'primitive' expressions, can be used by themselves or to compose other expressions.
 
 The line `say greeting as characterName;` is another _say_ statement. Instead of using a string literal like the previous one, it uses the variable 'greeting'.

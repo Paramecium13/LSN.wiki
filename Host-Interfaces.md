@@ -20,7 +20,10 @@ The definition of a method consists of the keyword *fn*, followed by the name of
 
 ## Event Definitions
 Event definitions look similar to method definitions except event definitions use the keyword *event* instead of *fn* and events cannot have return types.
+
     event DamagedByTrap(trapName : string, damage : double);
+
+When the game engine says that an event has occurred on a host interface, the event listeners of all script objects listening to that event on that host interface will run...
 
 # Example
 Here is an example host interface definition, with comments documenting the functions, methods, parameters, and return values.

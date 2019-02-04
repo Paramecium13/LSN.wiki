@@ -1,5 +1,6 @@
 LSN allows programmers to write *conversations*, which can be used to create more complex player-NPC dialog than can be created with simple choice structures.
 
+Conversations can be written in the file, not inside anything else, or inside a script class or script class state, where they will be treated like methods in that script class.
 **WIP**
 **To see the syntax, look at the conversation in *Test\src\Main.lsn***
 

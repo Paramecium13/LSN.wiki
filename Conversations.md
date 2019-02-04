@@ -1,7 +1,7 @@
 LSN allows programmers to write *conversations*, which can be used to create more complex player-NPC dialog than can be created with simple choice structures.
 
 **WIP**
-**To see the syntax, look at the conversation in *Test\src\Main.lsn* **
+**To see the syntax, look at the conversation in *Test\src\Main.lsn***
 
 # Conversations
 A conversation consists of *nodes*, which represent a point where the player is presented with a list of options to select from. Nodes contain *branches*, which represent the aforementioned options.

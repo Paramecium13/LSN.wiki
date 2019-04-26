@@ -2,5 +2,14 @@ Handles are an opaque data type meant to be received from and sent to systems in
 
 ## Handle Types
 
-Syntax:
-`handle ⌈name⌋ {optional ':' ⌈inherited types⌋ }`
+Syntax for defining a handle type:
+
+`handle ⌈name⌋ {optional ':' ⌈inherited types⌋ };`
+
+Example of inheritance:
+
+`
+handle hDog : hAnimal;
+handle hAnimal;
+handle hCzechoslovakianWolfdog : hDog;
+`

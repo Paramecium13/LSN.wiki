@@ -14,13 +14,19 @@ Yes, the LSN VM is a stack machine, but it still has a few special-purpose regis
 
 _List of Registers_
 * **Next Instruction:** The index of the next instruction to execute
-* **Target:** The index of the _target instruction_. For more information, see something in the Instructions section of this page.
+* **Target:** The index of the _target instruction_. For more information, see the descriptions of the Jump to Target and Set Target instructions in the Instructions section of this article.
 * **Current Procedure:** Information about the current procedure, namely a reference to the file containing it, its offset within the file's instruction segment, and the size of its stack frame.
 
 ## Evaluation Stack
 
 The virtual machine stores intermediate results of expression evaluation, non-virtual procedure arguments, and procedure return values on the evaluation stack. Instructions pop their input value(s) from the stack and push their result onto it. For example, a binary arithmetic instruction, such as add or multiply, will pop its two inputs from the stack, perform its operation, and push the result onto the stack.
 
+LSN Byte Code contains instructions for manipulating values on the stack. For details, see the relevant portion of the Instructions section.
+
 ## Call-Return Stack
 
-This is analogous to the stack 
+This is analogous to the call-return stack in languages such as C/C++, C#, and Java. Despite its name, its contents will actually reside in the heap memory of the host application. The call-return stack stores local values of procedures and frequently their arguments as well. When a procedure is called, space for that procedures local values is allocated on the call-return stack. When it returns, that space is deallocated. To facilitate garbage collection done by the host language, deallocated space must be explicitly set to none, removing any object references that might prevent an unused object from being collected
+
+## The Heap
+
+LSN does not really have a strong concept of the heap. ... Garbage collection is provided by the language/runtime...

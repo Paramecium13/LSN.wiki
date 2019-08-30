@@ -25,8 +25,42 @@ LSN Byte Code contains instructions for manipulating values on the stack. For de
 
 ## Call-Return Stack
 
-This is analogous to the call-return stack in languages such as C/C++, C#, and Java. Despite its name, its contents will actually reside in the heap memory of the host application. The call-return stack stores local values of procedures and frequently their arguments as well. When a procedure is called, space for that procedures local values is allocated on the call-return stack. When it returns, that space is deallocated. To facilitate garbage collection done by the host language, deallocated space must be explicitly set to none, removing any object references that might prevent an unused object from being collected
+This is analogous to the call-return stack in languages such as C/C++, C#, and Java. Despite its name, its contents will actually reside in the heap memory of the host application. The call-return stack stores local values of procedures and frequently their arguments as well. When a procedure is called, space for that procedures local values is allocated on the call-return stack. When it returns, that space is deallocated. To facilitate garbage collection done by the host language, deallocated space must be explicitly set to none, removing any object references that might prevent an unused object from being collected.
 
 ## The Heap
 
 LSN does not really have a strong concept of the heap. ... Garbage collection is provided by the language/runtime...
+
+# Instructions
+
+16-bit operation code, 16-bits of data...
+
+### Stack Manipulation
+
+### Arithmetic and Logic
+
+### Comparisons
+
+### Flow Control
+
+### Calling
+
+### Constants
+
+### Variables, Fields, and Elements
+
+### Arrays and Lists
+
+### Structs and Records
+
+### Script Classes
+
+### Miscellaneous LSN Operations
+
+### Input
+
+### Random Number Generation
+
+### Debug
+
+### Simple Math Functions

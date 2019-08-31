@@ -35,7 +35,7 @@ LSN does however provide instructions to deallocate structs and records, possibl
 
 # Instructions
 
-LSN instructions take up 32 bits. The lower 16 bits are the operation code and the upper 16 bits are the data. The data portion is used differently by different instructions, some do not even use it at all. It can be interpreted as a signed 16-bit integer or an index (unsigned 16-bit integer).
+LSN instructions take up 32 bits. The lower 16 bits are the operation code and the upper 16 bits are the data. The data portion is used differently by different instructions, some do not even use it at all. It can be interpreted as a signed 16-bit integer or an index (unsigned 16-bit integer). Unless otherwise stated, all instructions pop all the values they use from the stack.
 
 ### Stack Manipulation
 * _Duplicate_ (**DUP**): Duplicate the value on top of the stack.
@@ -47,9 +47,20 @@ LSN instructions take up 32 bits. The lower 16 bits are the operation code and t
 * _Add_, _Subtract_, _Multiply_ (**ADD**, **SUB**, **MUL**): Performs the operation on the top two values on the stack and pushes the result onto the stack. These operations do not distinguish between 32-bit integers and 64-bit floats, because a 32-bit integer value is stored as a 64-bit float in the LSN Value structure. All these operations are calculated on 64-bit floats.
 * _Integer Division_ and _Modulus_ (**DIV_I32**, **REM_I32**): Performs integer division or modulus on the top two values on the stack, with the top value being on the left and the bottom one on the right and pushes the result onto the stack.
 * _Exponentiation_ (**POW**): Calculates the value on top of the stack raised to the power of the value below it on the stack and pushes the result onto the stack.
+* _Make a Range_ (**MAKERANGE**): Creates a range structure from the top two values on the stack. See the relevant documentation for details.
+
 ### Comparisons
-* _Equals_ and _Not Equals_ for _integers_, _64-bit floats_, _strings_, and _objects_ ([**EQ|NEQ**]**_**[**I32**|**F64**|**STR**|**OBJ**]):
+* _Equals_ and _Not Equals_ for _integers_, _64-bit floats_, _strings_, and _objects_ ([**EQ|NEQ**]**_**[**I32**|**F64**|**STR**|**OBJ**]): Floating point comparison uses an epsilon. String comparison is done by value. Object comparison is done by reference. To compare structs or records by value (as is the default in LSN), the compiler must generate the instructions to do so. The boolean result is pushed onto the stack. 
+* _Non null_, optionally with _No Pop_ (**NONNULL**, **NUNNULL_NOPOP**): Pops the value on top of the stack and checks if it is null, pushing false if it is null and true if it is not null. The _No Pop_ version does not pop the value it is checking and is used in the _if let_ language structure.
+* _Less Than_, _Less Than or Equal_, _Greater Than_, _Greater Than or Equal_ (**LT**, **LTE**, **GT**, **GTE**): Performs the given comparison on the top two values on the stack, with the top value on the left side as usual, and pushes the result.
+
 ### Flow Control
+* _Unconditional Jump_ (**JUMP**): Jump to the instruction at the index stored in the data portion of the instruction. The index is relative to the start of the current procedure.
+* _Conditional Jump,_ _True_ or _False_ (**JUMP_TRUE**, **JUMP_FALSE**): Jump to the instruction at the index stored in the data portion of this instruction if the value on top of the stack is true/false.
+* _Conditional Jump _No Pop_,_ _True_ or _False_ (**JUMP_TRUE_NOPOP**, **JUMP_FALSE_NOPOP**): Same as the above instruction but without popping the value on top of the stack. It is used for short circuiting boolean logic.
+* _Switch_ (**SWITCH**): Unused. I have yet to determine how to implement the switch structure...
+* _Set Target_ (**SETTARGET**): Set the target register to the value stored in this instruction's data.
+* _Jump to Target_ (**JUMPTOTARGET**): Jump to the instruction located at the target register.
 
 ### Calling
 

@@ -48,7 +48,7 @@ LSN instructions take up 32 bits. The lower 16 bits are the operation code and t
 * _Integer Division_ and _Modulus_ (**DIV_I32**, **REM_I32**): Performs integer division or modulus on the top two values on the stack, with the top value being on the left and the bottom one on the right and pushes the result onto the stack.
 * _Exponentiation_ (**POW**): Calculates the value on top of the stack raised to the power of the value below it on the stack and pushes the result onto the stack.
 ### Comparisons
-
+* _Equals_ and _Not Equals_ for _integers_, _64-bit floats_, _strings_, and _objects_ ([**EQ/NEQ**]**_**[**I32**/**F64**/**STR**/OBJ**]):
 ### Flow Control
 
 ### Calling

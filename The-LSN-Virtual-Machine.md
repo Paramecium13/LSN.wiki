@@ -31,14 +31,22 @@ This is analogous to the call-return stack in languages such as C/C++, C#, and J
 
 LSN does not really have a strong concept of the heap. ... Garbage collection is provided by the language/runtime...
 
+LSN does however provide instructions to deallocate structs and records, possibly by returning their underlying storage to a cache. These instructions will be generated at the place in the procedure where the record/struct is no longer used by anything. For nested structs, the compiler will generate instructions for freeing the contained structs first. Hopefully, future versions of the virtual machine will store structs on the call-return stack.
+
 # Instructions
 
-16-bit operation code, 16-bits of data...
+LSN instructions take up 32 bits. The lower 16 bits are the operation code and the upper 16 bits are the data. The data portion is used differently by different instructions, some do not even use it at all. It can be interpreted as a signed 16-bit integer or an index (unsigned 16-bit integer).
 
 ### Stack Manipulation
+* _Duplicate_ (**DUP**): Duplicate the value on top of the stack.
+* _Swap_ (**SWAP**): Swap the top two values on the stack.
+* _Swap and Duplicate_ (**SWADUP**): Place a copy of the value second from the top of the stack on top of the stack.
+* _Pop_ (**POP**): Pop the value on top of the stack and forget about it.
 
 ### Arithmetic and Logic
-
+* _Add_, _Subtract_, _Multiply_ (**ADD**, **SUB**, **MUL**): Performs the operation on the top two values on the stack and pushes the result onto the stack. These operations do not distinguish between 32-bit integers and 64-bit floats, because a 32-bit integer value is stored as a 64-bit float in the LSN Value structure. All these operations are calculated on 64-bit floats.
+* _Integer Division_ and _Modulus_ (**DIV_I32**, **REM_I32**): Performs integer division or modulus on the top two values on the stack, with the top value being on the left and the bottom one on the right and pushes the result onto the stack.
+* _Exponentiation_ (**POW**): Calculates the value on top of the stack raised to the power of the value below it on the stack and pushes the result onto the stack.
 ### Comparisons
 
 ### Flow Control

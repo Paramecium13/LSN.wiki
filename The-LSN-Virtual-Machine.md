@@ -68,6 +68,8 @@ LSN instructions take up 32 bits. The lower 16 bits are the operation code and t
 
 ### Variables, Fields, and Elements
 
+### Atomic Field Operations
+Perform arithmetic operations modifying the value of a field in one instruction (e.g.`self.myNum += x;`). These will be useful for multiprocessing if, as I am planning, the LSN VM is only run on one thread and it switches between 'processes'. Perhaps I should also add _test and set_ and _compare exchange_. 
 ### Arrays and Lists
 
 ### Structs and Records
